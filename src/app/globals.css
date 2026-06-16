@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ===================== Brand tokens (light) ===================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #4E4456;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #3A3341;
+  --primary-light: #6B5F73;
+  --secondary: #A1D1D5;
+  --secondary-foreground: #FFFFFF;
+  --secondary-active: #8AAFA5;
+  --accent: #A1D1D5;
+
+  --background: #F7F8F9;
+  --foreground: #0A0A0A;
+  --card: #FFFFFF;
+  --card-foreground: #0A0A0A;
+  --component: #F0F2F4;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --popover: #FFFFFF;
+
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #A1D1D5;
+
+  --sidebar: #423846;
+  --sidebar-foreground: #E4E4E7;
+  --sidebar-active: #FFFFFF;
+  --sidebar-accent: rgba(77, 191, 191, 0.15);
+  --sidebar-border: rgba(255, 255, 255, 0.10);
+
+  --status-normal: #22c55e;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --status-info: #3b82f6;
+  --status-stale: #f97316;
+  --status-missing: #94a3b8;
+
+  --module-water: #3B7ED2;
+  --module-electricity: #E8A838;
+  --module-stp: #10B981;
+  --module-assets: #8B7F94;
+  --module-contractors: #6B9AC4;
+  --module-hvac: #E8C064;
+  --module-pest: #84B59F;
+  --module-fire: #D67A7A;
+
+  --chart-1: #6B9AC4;
+  --chart-2: #A1D1D5;
+  --chart-3: #E8C064;
+  --chart-4: #84B59F;
+  --chart-5: #4D445D;
+  --chart-loss: #D67A7A;
+  --chart-success: #84B59F;
+  --chart-gray: #9B86A8;
+  --chart-axis: #9A93A6;
+
+  --radius: 10.5px;
+  --radius-lg: 10.5px;
+  --radius-md: 7px;
+  --radius-sm: 5px;
+
+  --shadow-card: 0px 6px 10px -1px rgba(0,0,0,0.12), 0px 3px 6px -2px rgba(0,0,0,0.1);
+  --shadow-card-lg: 0px 12px 18px -3px rgba(0,0,0,0.15), 0px 6px 8px -4px rgba(0,0,0,0.12);
 }
 
+/* ===================== Brand tokens (dark) ===================== */
+.dark {
+  --primary-foreground: #FFFFFF;
+  --secondary-foreground: #1F2937;
+
+  --background: #0A090C;
+  --foreground: #F1F5F9;
+  --card: #16141B;
+  --card-foreground: #F1F5F9;
+  --component: #16141B;
+  --muted: #22202A;
+  --muted-foreground: #9CA3AF;
+  --popover: #16141B;
+
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.10);
+  --ring: #A1D1D5;
+
+  --sidebar: #3B3240;
+  --chart-axis: #867E94;
+
+  --shadow-card: 0 4px 12px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+  --shadow-card-lg: 0 8px 24px rgba(0,0,0,0.4), 0 4px 8px rgba(0,0,0,0.25);
+}
+
+/* ===================== Tailwind theme bridge ===================== */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-component: var(--component);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-active: var(--secondary-active);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-status-normal: var(--status-normal);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-info: var(--status-info);
+  --color-status-stale: var(--status-stale);
+  --color-status-missing: var(--status-missing);
+  --color-module-water: var(--module-water);
+  --color-module-electricity: var(--module-electricity);
+  --color-module-stp: var(--module-stp);
+  --color-module-assets: var(--module-assets);
+  --color-module-contractors: var(--module-contractors);
+  --color-module-hvac: var(--module-hvac);
+  --color-module-pest: var(--module-pest);
+  --color-module-fire: var(--module-fire);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-lg: var(--radius-lg);
+  --radius-md: var(--radius-md);
+  --radius-sm: var(--radius-sm);
+  --font-sans: var(--font-dm-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ===================== Base ===================== */
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.015em; color: var(--primary); }
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 { color: var(--foreground); }
+
+/* ===================== Utilities ===================== */
+.shadow-card { box-shadow: var(--shadow-card); }
+.shadow-card-lg { box-shadow: var(--shadow-card-lg); }
+.header-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.transition-design { transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s cubic-bezier(.4,0,.2,1); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--chart-axis); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); background-clip: content-box; }
+@media (max-width: 640px) { ::-webkit-scrollbar { width: 4px; height: 4px; } }
+
+/* Animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.animate-fade-in-up { animation: fadeInUp .5s cubic-bezier(.4,0,.2,1) both; }
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Focus ring */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* Recharts theming (CSS so axis/grid tokens stay theme-aware) */
+.recharts-cartesian-axis-tick-value { fill: var(--chart-axis); }
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line { stroke: var(--border); }
+.recharts-cartesian-grid line { stroke: var(--border); }
+.recharts-label { fill: var(--chart-axis); }
+.recharts-pie .recharts-sector { stroke: var(--card); }

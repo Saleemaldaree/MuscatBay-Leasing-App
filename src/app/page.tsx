@@ -1,65 +1,75 @@
-import Image from "next/image";
+import { Wallet, FileText, CalendarClock, ShoppingBag, Users, Car } from "lucide-react";
+import { data } from "@/lib/data";
+import { fmt, omr } from "@/lib/utils";
+import { PageHeader } from "@/components/ui/page-header";
+import { StatCard } from "@/components/ui/stat-card";
+import { ChartCard } from "@/components/ui/card";
+import { Donut, AreaTrend, MiniArea, GroupedBars, ChartLegend } from "@/components/charts";
 
-export default function Home() {
+export default function DashboardPage() {
+  const { res, com, spar, guests, veh } = data;
+  const leaseVal = res.rent_total + com.rent_total;
+  const needRenew = res.expired + (com.count - com.active);
+
+  const footData = guests.months.map((m, i) => ({ name: m, Guests: guests.guests[i], Residents: guests.residents[i] }));
+  const salesData = spar.months.map((m, i) => ({ name: m, value: spar.sales[i] }));
+  const vehData = veh.months.map((m, i) => ({ name: m, "2025": veh.v2025[i], "2026": veh.v2026[i] }));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <PageHeader title="Executive overview" subtitle={`Leasing portfolio, retail and community · as of ${data.meta.today}`} />
+
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
+        <StatCard tone="teal" icon={Wallet} label="Monthly leasing value" value={omr(leaseVal)} sub={`Resi ${fmt(res.rent_total)} · Comm ${fmt(com.rent_total)}`} />
+        <StatCard tone="primary" icon={FileText} label="Lease agreements" value={res.count + com.count} sub={`${res.active + com.active} active · ${needRenew} renewals`} />
+        <StatCard tone="amber" icon={CalendarClock} label="Renewals to action" value={needRenew} sub="Past end-date" />
+        <StatCard tone="info" icon={ShoppingBag} label="Retail YTD (SPAR)" value={omr(spar.ytd_sales)} sub={`${fmt(spar.ytd_nob)} bills`} />
+        <StatCard tone="success" icon={Users} label="Visitors YTD 2026" value={fmt(guests.ytd_guests)} sub={`+ ${fmt(guests.ytd_residents)} residents`} />
+        <StatCard tone={veh.yoy_pct < 0 ? "danger" : "success"} icon={Car} label="Vehicles YTD 2026" value={fmt(veh.ytd_2026)} subTone={veh.yoy_pct < 0 ? "down" : "up"} sub={`${veh.yoy_pct < 0 ? "▼" : "▲"} ${Math.abs(veh.yoy_pct)}% vs 2025`} />
+      </div>
+
+      <div className="mt-3.5 grid grid-cols-1 gap-3.5 lg:grid-cols-3">
+        <ChartCard title="Monthly leasing value" tag="OMR / mo">
+          <ChartLegend items={[{ label: "Residential", color: "var(--secondary)" }, { label: "Commercial", color: "var(--primary-light)" }]} />
+          <Donut
+            data={[
+              { name: "Residential", value: res.rent_total, color: "var(--secondary)" },
+              { name: "Commercial", value: com.rent_total, color: "var(--primary-light)" },
+            ]}
+            unit="OMR"
+          />
+          <p className="mt-1 text-[11.5px] text-[var(--muted-foreground)]">
+            Plus {com.revshare_n} revenue-share and {com.waiver_n} waiver deals.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </ChartCard>
+
+        <ChartCard title="Visitor footfall" tag="2026" className="lg:col-span-2">
+          <ChartLegend items={[{ label: "Guests", color: "var(--secondary-active)" }, { label: "Hotel residents", color: "var(--primary-light)" }]} />
+          <AreaTrend
+            data={footData}
+            series={[
+              { key: "Guests", name: "Guests", color: "var(--secondary-active)" },
+              { key: "Residents", name: "Hotel residents", color: "var(--primary-light)" },
+            ]}
+          />
+        </ChartCard>
+      </div>
+
+      <div className="mt-3.5 grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+        <ChartCard title="Retail sales momentum" tag="SPAR · OMR">
+          <MiniArea data={salesData} color="var(--chart-3)" />
+        </ChartCard>
+        <ChartCard title="Vehicles entering — 2025 vs 2026">
+          <ChartLegend items={[{ label: "2025", color: "var(--chart-gray)" }, { label: "2026", color: "var(--secondary-active)" }]} />
+          <GroupedBars
+            data={vehData}
+            series={[
+              { key: "2025", name: "2025", color: "var(--chart-gray)" },
+              { key: "2026", name: "2026", color: "var(--secondary-active)" },
+            ]}
+          />
+        </ChartCard>
+      </div>
+    </>
   );
 }
