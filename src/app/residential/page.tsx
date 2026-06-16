@@ -31,7 +31,7 @@ export default function ResidentialPage() {
       <PageHeader title="Residential leasing" subtitle="Anonymised rent roll · figures from source sheets" />
 
       <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        <StatCard tone="teal" icon={Home} label="Residential leases" value={r.count} sub={`${r.active} active · ${r.expired} renewals`} />
+        <StatCard tone="teal" icon={Home} label="Owner Units Leased" value={r.count} sub={`${r.active} active · ${r.expired} renewals`} />
         <StatCard tone="primary" icon={Wallet} label="Monthly rent" value={omr(r.rent_total)} unit="/mo" sub="Contracted on file" />
         <StatCard tone="success" icon={BadgeCheck} label="Active leases" value={r.active} sub="Not past end-date" />
         <StatCard tone="danger" icon={CalendarClock} label="Need renewal" value={r.expired} sub="End date passed" />

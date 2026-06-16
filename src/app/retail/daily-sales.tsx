@@ -14,10 +14,25 @@ export function DailySales({
   partial: string[];
 }) {
   const [month, setMonth] = useState(months.includes("May") ? "May" : months[0]);
-  const series = daily[month]?.sales ?? [];
-  const points = series
-    .map((v, i) => ({ name: i + 1, value: v }))
-    .filter((p): p is { name: number; value: number } => p.value != null);
+  
+  let points: { name: number | string; value: number }[] = [];
+  if (month === "Yearly") {
+    let dayCount = 1;
+    for (const m of months) {
+      const s = daily[m]?.sales ?? [];
+      for (const v of s) {
+        if (v != null) {
+          points.push({ name: dayCount++, value: v });
+        }
+      }
+    }
+  } else {
+    const series = daily[month]?.sales ?? [];
+    points = series
+      .map((v, i) => ({ name: i + 1, value: v }))
+      .filter((p): p is { name: number; value: number } => p.value != null);
+  }
+  
   const total = points.reduce((a, b) => a + b.value, 0);
 
   return (
@@ -29,6 +44,7 @@ export function DailySales({
           aria-label="Select month"
           className="h-8 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] px-2 text-[12.5px] font-semibold text-[var(--foreground)]"
         >
+          <option value="Yearly">Yearly</option>
           {months.map((m) => (
             <option key={m} value={m}>
               {m} 2026
@@ -37,7 +53,7 @@ export function DailySales({
         </select>
         <span className="text-[12px] text-[var(--muted-foreground)]">
           {points.length} days · {omr(total)}
-          {partial.includes(month) ? " · partial" : ""}
+          {month !== "Yearly" && partial.includes(month) ? " · partial" : ""}
         </span>
       </div>
       <MiniArea data={points} />

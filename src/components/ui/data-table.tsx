@@ -33,9 +33,9 @@ export function DataTable<T>({
 
   const rowsView = useMemo(() => {
     let r = rows;
-    if (q && searchKeys) {
+    if (q) {
       const s = q.toLowerCase();
-      r = r.filter((row) => searchKeys.some((k) => String(row[k] ?? "").toLowerCase().includes(s)));
+      r = r.filter((row) => columns.some((c) => String((row as Record<string, unknown>)[c.key] ?? "").toLowerCase().includes(s)));
     }
     const col = columns.find((c) => c.key === sortKey);
     const acc = (row: T): string | number => {
@@ -61,18 +61,16 @@ export function DataTable<T>({
 
   return (
     <div>
-      {searchKeys && (
-        <div className="mb-3 flex h-9 max-w-xs items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] px-3">
-          <Search className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search…"
-            aria-label="Search table"
-            className="w-full bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
-          />
-        </div>
-      )}
+      <div className="mb-3 flex h-9 max-w-xs items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] px-3">
+        <Search className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden />
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search…"
+          aria-label="Search table"
+          className="w-full bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
+        />
+      </div>
       <div className="overflow-auto rounded-[var(--radius-md)] border border-[var(--border)]" style={{ maxHeight }}>
         <table className="w-full border-collapse text-[12.5px]" style={{ minWidth: 560 }}>
           <thead>
